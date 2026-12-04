@@ -2,6 +2,7 @@ google.com, pub-4393502382851007, DIRECT, f08c47fec0942fa0
 ironsrc.com,701157,DIRECT
 vungle.com,6afc69ee969a21bd301d38c1,DIRECT,c107d686becd2d77
 bigo.sg,8etijjlj4q,DIRECT
+bigo.sg,aylab0vdtp,DIRECT
 unity.com,153746180,DIRECT,96cabb5fbdde37a7
 33across.com,001Pg0000197KcKIAU,RESELLER,bbea06d9c4d2853c
 contextweb.com,562852,RESELLER,89ff185a4c4e857c
@@ -1100,3 +1101,5 @@ thegermanemedia.com, 1057, RESELLER
 triplelift.com, 14928, RESELLER, 6c33edb13117fd86
 triplelift.com, 14928-EB, RESELLER, 6c33edb13117fd86
 sharethrough.com, 6058, RESELLER, 060d053dcf45cbf3
+anzu.io,6b0c1f154ccbca1ee9632167,RESELLER
+truvid.com, 2831, RESELLER
