@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>القواعد الرسمية وميثاق النزاهة — ساحة مسلمون العالمية | Muslimoon Global Arena Rules</title>
+  <meta name="description" content="القواعد الرسمية الشفافة لمسابقات ساحة مسلمون العالمية: نظام التصنيف الدولي ELO/IRT، مكافحة الغش، الجوائز المجانية، وآداب الساحة." />
+  <style>
+    :root {
+      --bg-obsidian: #040a08;
+      --card: #0e1f1a;
+      --card-inner: #081310;
+      --gold: #e2bc59;
+      --gold-light: #f8e19e;
+      --emerald: #10b981;
+      --text: #f9f7f1;
+      --muted: #a1b6ad;
+      --border: rgba(226, 188, 89, 0.34);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #123226 0%, var(--bg-obsidian) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container { width: 100%; max-width: 820px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .star-badge {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(226, 188, 89, 0.16);
+      border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-light); font-size: 18px; font-weight: 800;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; color: var(--gold-light); }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .lang-btn {
+      background: rgba(14, 31, 26, 0.9);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hero {
+      background: var(--card);
+      border: 1.4px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 26px; color: var(--gold-light); margin-bottom: 8px; }
+    .lead { color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: 17px;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    ul {
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .highlight {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #a7f3d0;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.65;
+    }
+    .footer-links {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links a { color: #6ee7b7; text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { text-decoration: underline; }
+    .lang-pane { display: none; }
+    .lang-pane.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="star-badge">✦</div>
+        <div>
+          <div class="brand-title" id="brandTitle">ساحة مسلمون العالمية</div>
+          <div class="brand-sub" id="brandSub">القواعد الرسمية الشفافة وميثاق النزاهة</div>
+        </div>
+      </div>
+      <button class="lang-btn" id="langToggle" type="button">English</button>
+    </header>
+
+    <!-- ARABIC OFFICIAL RULES -->
+    <div id="pane-ar" class="lang-pane active">
+      <section class="hero">
+        <div class="pill">دخول مجاني ١٠٠٪ • صفر Pay-to-Win • صفر مراهنات</div>
+        <h1>القواعد الرسمية لمسابقات ساحة مسلمون العالمية</h1>
+        <p class="lead">
+          تهدف «ساحة مسلمون العالمية» إلى نشر العلم الشرعي الصحيح والتنافس المعرفي الشريف عالمياً
+          على أسس رياضية شفافة، وحوكمة شرعية موثّقة، وتكافؤ تام في الفرص لجميع المتسابقين حول العالم.
+        </p>
+      </section>
+
+      <article class="section-card">
+        <h2>١. مبدأ المجانية الكاملة وتكافؤ الفرص (Zero Pay-to-Win)</h2>
+        <ul>
+          <li>الدخول في جميع المسابقات المصنّفة والترتيب العالمي العام والمواسم <strong>مجاني ١٠٠٪</strong> ولا يتطلب أي اشتراك أو شراء.</li>
+          <li>لا يمكن شراء نقاط تقييم (ELO) أو وسائل مساعدة إضافية أو تخطي أسئلة أو أي ميزة تنافسية بأي شكل من الأشكال.</li>
+          <li>وسائل المساعدة الأربع في «المنصة الكبرى» (حذف إجابتين، إجماع الجماهير، تلميح المرجع، وتبديل/تجميد الوقت) متاحة بالتساوي مجاناً لجميع المتسابقين.</li>
+          <li>مزايا الاشتراك في Muslimoon Premium وبطاقة الموسم الملكية هي مزايا تجميلية وتنظيمية ١٠٠٪ (إطارات، ثيمات أستوديو، إزالة الإعلانات) ولا تؤثر إطلاقاً في الترتيب العالمي.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>٢. نظام التصنيف الدولي متعدد المحاور (ELO &amp; IRT)</h2>
+        <ul>
+          <li>يبدأ كل متسابق جديد بتقييم عام <strong>1200 ELO</strong> في الساحة الشاملة وفي كل تخصص من التخصصات السبعة (علوم القرآن، السيرة، الحديث، الفقه، التاريخ، العقيدة والآداب، واللغة العربية والبيان).</li>
+          <li>يُحسب التقييم العام المركّب بنسبة <strong>٦٥٪</strong> من الساحة الشاملة و<strong>٣٥٪</strong> من المتوسط الموزون للتخصصات السبعة لضمان الجمع بين الشمول والعمق العلمي.</li>
+          <li>السرعة المحكومة: لا يُمنح أي مكافأة سرعة للإجابات الأسرع من ١٫٢ ثانية لحماية النظام من البوتات، وتُطبَّق حدود أمان رياضية لكل مباراة (±٦٠ ELO).</li>
+          <li>في بداية كل موسم جديد (كل ٩٠ يوماً) يُطبَّق ضغط ناعم لتقييم الموسم فقط بينما يبقى أعلى تقييم تاريخي (Peak ELO) محفوظاً في بطاقة المتسابق.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>٣. ميثاق النزاهة ومكافحة الغش بـ ٧ طبقات</h2>
+        <ul>
+          <li>قفل التركيز (Focus Lock): مغادرة التطبيق أو التبديل لتطبيق آخر أثناء عداد السؤال تُبطل السؤال فوراً، وتكرارها يُخرج الجولة من التصنيف.</li>
+          <li>حماية الشاشة أثناء السؤال (FLAG_SECURE) ومنع اللعب في وضع تقسيم الشاشة المصنّف.</li>
+          <li>تحليل التوقيت وسرعة القراءة البشرية لرصد الأنماط الآلية والبحث الخارجي، وربط كل مباراة بسلسلة تحقق مشفّرة (SHA-256 Proof Chain).</li>
+          <li>تُعزل الحسابات ذات درجة الثقة المنخفضة تلقائياً في مراجعة صامتة (Shadow Review) لحماية نزاهة لوحة الصدارة العالمية.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>٤. منظومة الجوائز الموسمية والشفافية القانونية</h2>
+        <ul>
+          <li><strong>أوائل 10 / 100 / 1,000 عالمياً + أوائل الدول والتخصصات:</strong> جوائز داخلية فورية مفعّلة (فترات Premium ومزايا بدون إعلانات، كؤوس 3D، إطارات حصرية، وشهادات رقمية موثّقة بـ QR).</li>
+          <li>يُصدر ملف الفائزين الموقّع نهاية كل موسم ببصمات <code>SHA-256</code> لحماية خصوصية المتسابقين وتفعيل الجوائز تلقائياً داخل التطبيق.</li>
+          <li><strong>منح التميّز الكبرى لأوائل الـ 10 (قريباً):</strong> منح تكريمية مستقبلية لأوائل المتفوقين معرفياً بدخول مجاني ١٠٠٪ ودون أي رسوم اشتراك أو شراء أو مراهنة؛ وتُفعَّل حصراً بعد استيفاء الشروط القانونية المعتمدة في كل دولة.</li>
+        </ul>
+        <div class="highlight">
+          إقرار قانوني: هذه المسابقة مسابقة معرفية تعليمية مهارية خالصة. لا توجد أي رسوم دخول، ولا يانصيب، ولا حظ، ولا رهان، ولا يعزّز الشراء داخل التطبيق فرص الفوز بأي حال.
+        </div>
+      </article>
+
+      <article class="section-card">
+        <h2>٥. آداب الساحة وسلامة المجتمع (UGC Safety)</h2>
+        <ul>
+          <li>لا توجد دردشة نصية حرة ولا رفع صور من معرض الجهاز نهائياً — تُعرض فقط صورة حساب Google/Huawei الموثّقة أو أحد الـ ٢٤ شعاراً فيكتورياً ملكياً مع ردود إسلامية جاهزة مهذّبة.</li>
+          <li>تخضع أسماء المتسابقين لفلتر آلي بـ ١٣ لغة يمنع الألفاظ المسيئة والروابط وأرقام الهواتف.</li>
+          <li>يتوفر زر «إبلاغ» وزر «إخفاء فوري» بجوار كل منافس على اللوحات الدولية لإزالة أي محتوى مسيء فوراً.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>٦. الحوكمة الشرعية والمصادر العلمية المعتمدة</h2>
+        <ul>
+          <li>تعتمد جميع الأسئلة على المصحف العثماني الموثّق وأمهات المصادر المعتمدة (الصحيحان وكتب السنة والسيرة والفقه المتفق عليه)، مع إظهار المصدر الموثّق في «الدُّرَّة العلمية» بعد كل سؤال.</li>
+          <li>يمكن لأي متسابق إرسال ملاحظة علمية خاصة لمراجعة أي سؤال بدقة عبر زر الملاحظة العلمية داخل بطاقة الدُّرَّة.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- ENGLISH OFFICIAL RULES -->
+    <div id="pane-en" class="lang-pane">
+      <section class="hero">
+        <div class="pill">100% Free Entry • Zero Pay-to-Win • Zero Wagering</div>
+        <h1>Muslimoon Global Arena — Official Competition Rules</h1>
+        <p class="lead">
+          Muslimoon Global Arena promotes authentic Islamic scholarship and honorable worldwide intellectual competition,
+          powered by transparent ELO/IRT rating math, verified scholarly sources, and strict fairness for every participant.
+        </p>
+      </section>
+
+      <article class="section-card">
+        <h2>1. 100% Free Entry &amp; Zero Pay-to-Win Guarantee</h2>
+        <ul>
+          <li>Participation in all ranked modes, seasonal leaderboards, and global awards is <strong>100% free</strong> with no purchase or subscription required.</li>
+          <li>ELO rating points, extra lifelines, question skips, or any competitive advantage can never be purchased.</li>
+          <li>All four Grand Arena lifelines (50:50, Global Crowd Consensus, Scholar Hint, Switch/Time Freeze) are equally free for every player.</li>
+          <li>Muslimoon Premium and the Royal Season Pass Track provide strictly cosmetic and convenience benefits (frames, studio backdrops, ad-free reading) and never affect ELO or competitive outcomes.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>2. Multi-Axis International ELO &amp; IRT Rating System</h2>
+        <ul>
+          <li>Every competitor starts at <strong>1200 ELO</strong> globally and across all 7 Islamic knowledge disciplines (Quran Sciences, Seerah, Hadith, Fiqh, History, Aqeedah &amp; Ethics, Arabic &amp; Quranic Eloquence).</li>
+          <li>Composite Overall ELO blends <strong>65%</strong> direct all-around Arena performance with <strong>35%</strong> weighted mastery across the 7 disciplines.</li>
+          <li>Anti-bot speed gating awards zero speed bonus under 1.2 seconds, and per-match ELO delta is strictly bounded (±60 ELO).</li>
+          <li>Every 90-day season performs a gentle seasonal soft reset while preserving your All-Time Peak ELO permanently on your 3D Prestige Card.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>3. Seven-Layer Fair Play &amp; Anti-Cheat Charter</h2>
+        <ul>
+          <li>Focus Lock invalidates active timed questions if the user leaves the app, and repeated focus breaches mark the match unranked.</li>
+          <li>Active questions enforce FLAG_SECURE screen protection and detect split-screen / multi-window gaming.</li>
+          <li>Response timing telemetry, device integrity binding, chained SHA-256 match proof hashes, and silent Shadow Review protect global rankings.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>4. Seasonal Rewards &amp; Legal Transparency</h2>
+        <ul>
+          <li><strong>Global Top 10 / 100 / 1,000 + National Top 10 + Discipline Top 50:</strong> Active internal seasonal rewards (Premium grants, ad-free days, 3D trophies, exclusive frames, and QR-verified digital certificates).</li>
+          <li>End-of-season winner manifests publish privacy-preserving <code>SHA-256(uid)</code> digests for instant zero-read reward verification inside the app.</li>
+          <li><strong>Global Top 10 Academic Excellence Grants (Coming Soon):</strong> Honorary merit awards planned for upcoming certified seasons with 100% free entry, zero subscription or purchase requirement, and full compliance with regional regulations.</li>
+        </ul>
+        <div class="highlight">
+          Legal Notice: This is a pure skill-based educational knowledge competition. No entry fee, no lottery, no chance-based wagering, and no in-app purchase increases eligibility or odds of ranking higher.
+        </div>
+      </article>
+
+      <article class="section-card">
+        <h2>5. Arena Etiquette &amp; Community UGC Safety</h2>
+        <ul>
+          <li>Zero free-text public chat and zero gallery photo uploads — only verified Google/Huawei account photos or 24 Royal Islamic Vector Emblems with respectful preset Islamic reactions.</li>
+          <li>Display names are validated across a 13-language moderation filter blocking profanity, URLs, and personal contact data.</li>
+          <li>Every competitor row on global leaderboards includes structured Report and Instant Hide controls.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>6. Shariah Governance &amp; Scholarly Verification</h2>
+        <ul>
+          <li>Every question cites authenticated sources (Uthmani Mushaf, Sahih al-Bukhari, Sahih Muslim, and consensus classical references) displayed in the Verified Scholarly Pearl card.</li>
+          <li>Competitors may privately submit structured scholarly review notes on any question directly from the Scholarly Pearl sheet.</li>
+        </ul>
+      </article>
+    </div>
+
+    <footer class="footer-links">
+      <a href="/verify/" id="verifyLink">التحقق من الشهادات الرقمية (QR)</a>
+      <a href="/" id="homeLink">مسلمون برو</a>
+      <a href="https://play.google.com/store/apps/details?id=com.muslimoon.app" target="_blank" rel="noopener" id="playLink">Google Play</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let lang = "ar";
+      const btn = document.getElementById("langToggle");
+      function setLang(next) {
+        lang = next;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.getElementById("pane-ar").classList.toggle("active", lang === "ar");
+        document.getElementById("pane-en").classList.toggle("active", lang === "en");
+        btn.textContent = lang === "ar" ? "English" : "العربية";
+        document.getElementById("brandTitle").textContent = lang === "ar" ? "ساحة مسلمون العالمية" : "Muslimoon Global Arena";
+        document.getElementById("brandSub").textContent = lang === "ar" ? "القواعد الرسمية الشفافة وميثاق النزاهة" : "Official Transparent Rules & Fair-Play Charter";
+        document.getElementById("verifyLink").textContent = lang === "ar" ? "التحقق من الشهادات الرقمية (QR)" : "Verify QR Certificates";
+        document.getElementById("homeLink").textContent = lang === "ar" ? "مسلمون برو" : "Muslimoon Pro Home";
+      }
+      btn.addEventListener("click", function () {
+        setLang(lang === "ar" ? "en" : "ar");
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 3,
+  "version": "3.0.0",
+  "bundledLanguages": [
+    "ar",
+    "en"
+  ],
+  "packs": {
+    "fr": {
+      "lang": "fr",
+      "filename": "dream_pack_fr_v3.jgz",
+      "nativeName": "Français",
+      "englishName": "French",
+      "rtl": false,
+      "version": "3.0.0",
+      "sizeBytes": 156707,
+      "sha256": "c09b405204590312840be04b54a1e94fffcd160677728c4bf03e0653bf175912",
+      "symbolCount": 1647,
+      "chapterCount": 40
+    },
+    "id": {
+      "lang": "id",
+      "filename": "dream_pack_id_v3.jgz",
+      "nativeName": "Bahasa Indonesia",
+      "englishName": "Indonesian",
+      "rtl": false,
+      "version": "3.0.0",
+      "sizeBytes": 156113,
+      "sha256": "b0938f01d50d66374ec24a4151bcf61b047f7fbc7656010eaa106376f5b5e0fa",
+      "symbolCount": 1647,
+      "chapterCount": 40
+    },
+    "tr": {
+      "lang": "tr",
+      "filename": "dream_pack_tr_v3.jgz",
+      "nativeName": "Türkçe",
+      "englishName": "Turkish",
+      "rtl": false,
+      "version": "3.0.0",
+      "sizeBytes": 157852,
+      "sha256": "2d211cdeeda2085f8a62616f178f3fd654f457b52e063e820ff2f2e5f9819da4",
+      "symbolCount": 1647,
+      "chapterCount": 40
+    },
+    "ur": {
+      "lang": "ur",
+      "filename": "dream_pack_ur_v3.jgz",
+      "nativeName": "اردو",
+      "englishName": "Urdu",
+      "rtl": true,
+      "version": "3.0.0",
+      "sizeBytes": 158635,
+      "sha256": "e79d2f00a79ed7d0681f26033c4564e9e5a2cbc664b60f36f00da42f15117988",
+      "symbolCount": 1647,
+      "chapterCount": 40
+    },
+    "ru": {
+      "lang": "ru",
+      "filename": "dream_pack_ru_v3.jgz",
+      "nativeName": "Русский",
+      "englishName": "Russian",
+      "rtl": false,
+      "version": "3.0.0",
+      "sizeBytes": 160733,
+      "sha256": "34c02b34b4e236b9f85aa38faedcb3cfe13eb2a272064f218e895a5a15ec84c1",
+      "symbolCount": 1647,
+      "chapterCount": 40
+    },
+    "es": {
+      "lang": "es",
+      "filename": "dream_pack_es_v3.jgz",
+      "nativeName": "Español",
+      "englishName": "Spanish",
+      "rtl": false,
+      "version": "3.0.0",
+      "sizeBytes": 156280,
+      "sha256": "f3dc860042b2b06d72ce82dc1805194735cef31d94e5fd91f8aac640c35c3d04",
+      "symbolCount": 1647,
+      "chapterCount": 40
+    },
+    "de": {
+      "lang": "de",
+      "filename": "dream_pack_de_v3.jgz",
+      "nativeName": "Deutsch",
+      "englishName": "German",
+      "rtl": false,
+      "version": "3.0.0",
+      "sizeBytes": 156819,
+      "sha256": "a85e1d3c3c48a9a3db20568192e6bf55cf1f4df2d8bb8f52e2859eca8f00d49d",
+      "symbolCount": 1647,
+      "chapterCount": 40
+    },
+    "fa": {
+      "lang": "fa",
+      "filename": "dream_pack_fa_v3.jgz",
+      "nativeName": "فارسی",
+      "englishName": "Persian",
+      "rtl": true,
+      "version": "3.0.0",
+      "sizeBytes": 158118,
+      "sha256": "acaab315a85bb42e38592a3c10496ccc56a3d8ad327a7372b81fd351d2124b24",
+      "symbolCount": 1647,
+      "chapterCount": 40
+    },
+    "bn": {
+      "lang": "bn",
+      "filename": "dream_pack_bn_v3.jgz",
+      "nativeName": "বাংলা",
+      "englishName": "Bengali",
+      "rtl": false,
+      "version": "3.0.0",
+      "sizeBytes": 167812,
+      "sha256": "7bcb4e20fbf37d0c044e68ab7bcd5fe755d51c8e3eb7c902349de3ee2d502502",
+      "symbolCount": 1647,
+      "chapterCount": 40
+    },
+    "hi": {
+      "lang": "hi",
+      "filename": "dream_pack_hi_v3.jgz",
+      "nativeName": "हिन्दी",
+      "englishName": "Hindi",
+      "rtl": false,
+      "version": "3.0.0",
+      "sizeBytes": 166714,
+      "sha256": "871665cab45850d3b5c56ad20d49a0894da02e5e52970d637ffb92b225de79bd",
+      "symbolCount": 1647,
+      "chapterCount": 40
+    },
+    "ms": {
+      "lang": "ms",
+      "filename": "dream_pack_ms_v3.jgz",
+      "nativeName": "Bahasa Melayu",
+      "englishName": "Malay",
+      "rtl": false,
+      "version": "3.0.0",
+      "sizeBytes": 155987,
+      "sha256": "9f3f12d6787cf3a315b66cc57b253caa45a66a1cd7437e2d18fffea5d38a4b1d",
+      "symbolCount": 1647,
+      "chapterCount": 40
+    }
+  }
+}

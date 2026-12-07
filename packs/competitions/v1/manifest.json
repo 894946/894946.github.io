@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "packVersion": 1,
+  "generatedAtIso": "2027-01-01T00:00:00Z",
+  "bundledLanguages": [
+    "ar",
+    "en"
+  ],
+  "crowdStats": {
+    "file": "crowd_stats.jgz",
+    "sizeBytes": 1144,
+    "sha256": "06be639f58ef22888fbf0919f627466fca84a5b842c1c42696ec1adf32ce3309",
+    "entryCount": 140
+  },
+  "packs": {
+    "ar": {
+      "lang": "ar",
+      "file": "arena_pack_ar_v1.jgz",
+      "nativeName": "العربية",
+      "englishName": "Arabic",
+      "rtl": true,
+      "bundled": true,
+      "packVersion": 1,
+      "questionCount": 140,
+      "sizeBytes": 45330,
+      "sha256": "35e3c67fe53bfe4598635fefcf0c46f57005190b4ef923c589bcef9abaa62318"
+    },
+    "en": {
+      "lang": "en",
+      "file": "arena_pack_en_v1.jgz",
+      "nativeName": "English",
+      "englishName": "English",
+      "rtl": false,
+      "bundled": true,
+      "packVersion": 1,
+      "questionCount": 140,
+      "sizeBytes": 40615,
+      "sha256": "1cf67dcea41aa0bfd49e58ace0b291ada1a9a21f1eb0dcdf97c0699eb7552f32"
+    },
+    "fr": {
+      "lang": "fr",
+      "file": "arena_pack_fr_v1.jgz",
+      "nativeName": "Français",
+      "englishName": "French",
+      "rtl": false,
+      "bundled": false,
+      "packVersion": 1,
+      "questionCount": 140,
+      "sizeBytes": 44725,
+      "sha256": "f3cd3689d5043065701d2e5dad6eefc40f2b33d83446c0cd9c799a51191fd3e3"
+    },
+    "id": {
+      "lang": "id",
+      "file": "arena_pack_id_v1.jgz",
+      "nativeName": "Bahasa Indonesia",
+      "englishName": "Indonesian",
+      "rtl": false,
+      "bundled": false,
+      "packVersion": 1,
+      "questionCount": 140,
+      "sizeBytes": 41577,
+      "sha256": "6262add98cac8f6b9f75fc235e146b4eb63408655bab27fa70fb4a7a7b431fcb"
+    },
+    "tr": {
+      "lang": "tr",
+      "file": "arena_pack_tr_v1.jgz",
+      "nativeName": "Türkçe",
+      "englishName": "Turkish",
+      "rtl": false,
+      "bundled": false,
+      "packVersion": 1,
+      "questionCount": 140,
+      "sizeBytes": 44726,
+      "sha256": "3c2b43ac5b19020a88df3489f4eb506d8efbc1b9e854bddd69470473b0ada348"
+    },
+    "ur": {
+      "lang": "ur",
+      "file": "arena_pack_ur_v1.jgz",
+      "nativeName": "اردو",
+      "englishName": "Urdu",
+      "rtl": true,
+      "bundled": false,
+      "packVersion": 1,
+      "questionCount": 140,
+      "sizeBytes": 45792,
+      "sha256": "3f45519f04237d4ed38c36d820e2a13a4008828efa3258d63886f481fac7166e"
+    },
+    "ru": {
+      "lang": "ru",
+      "file": "arena_pack_ru_v1.jgz",
+      "nativeName": "Русский",
+      "englishName": "Russian",
+      "rtl": false,
+      "bundled": false,
+      "packVersion": 1,
+      "questionCount": 140,
+      "sizeBytes": 53256,
+      "sha256": "7ad4f589f86f056aa385a6ecc1f4c4af5972f26b28d545c762f7209c2bd5d09f"
+    },
+    "es": {
+      "lang": "es",
+      "file": "arena_pack_es_v1.jgz",
+      "nativeName": "Español",
+      "englishName": "Spanish",
+      "rtl": false,
+      "bundled": false,
+      "packVersion": 1,
+      "questionCount": 140,
+      "sizeBytes": 44722,
+      "sha256": "8b274a5ad840f09dd6f6a673718310fe39cee2819d792630e17258d346add14c"
+    },
+    "de": {
+      "lang": "de",
+      "file": "arena_pack_de_v1.jgz",
+      "nativeName": "Deutsch",
+      "englishName": "German",
+      "rtl": false,
+      "bundled": false,
+      "packVersion": 1,
+      "questionCount": 140,
+      "sizeBytes": 44528,
+      "sha256": "dc97797dfbe312b98bb0663b54084758e9b03f1602e4fac8f5658156ffa3efb8"
+    },
+    "fa": {
+      "lang": "fa",
+      "file": "arena_pack_fa_v1.jgz",
+      "nativeName": "فارسی",
+      "englishName": "Persian",
+      "rtl": true,
+      "bundled": false,
+      "packVersion": 1,
+      "questionCount": 140,
+      "sizeBytes": 44674,
+      "sha256": "b6f82d150c1ce662b310b3e33fb3113988fc244d16d306f7a2c3926fdce85d00"
+    },
+    "bn": {
+      "lang": "bn",
+      "file": "arena_pack_bn_v1.jgz",
+      "nativeName": "বাংলা",
+      "englishName": "Bengali",
+      "rtl": false,
+      "bundled": false,
+      "packVersion": 1,
+      "questionCount": 140,
+      "sizeBytes": 49576,
+      "sha256": "268ad18cb22c9f8d4663b4d87fb32f96ad9ceda3b6e897d8f4e3ba5245cde253"
+    },
+    "hi": {
+      "lang": "hi",
+      "file": "arena_pack_hi_v1.jgz",
+      "nativeName": "हिन्दी",
+      "englishName": "Hindi",
+      "rtl": false,
+      "bundled": false,
+      "packVersion": 1,
+      "questionCount": 140,
+      "sizeBytes": 49177,
+      "sha256": "ae861665e5594604323731a751dd89740d23d175594be03a175f73056f78f5c6"
+    },
+    "ms": {
+      "lang": "ms",
+      "file": "arena_pack_ms_v1.jgz",
+      "nativeName": "Bahasa Melayu",
+      "englishName": "Malay",
+      "rtl": false,
+      "bundled": false,
+      "packVersion": 1,
+      "questionCount": 140,
+      "sizeBytes": 43099,
+      "sha256": "25ae296a7f9232fe9cd1a404a4f1c64fbb18e27621da2fcedba3e740b18f1f34"
+    }
+  }
+}

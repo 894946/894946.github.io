@@ -1,0 +1,96 @@
+name: Arena Leaderboard CDN Aggregator (Spark $0)
+
+on:
+  schedule:
+    # Runs every 30 minutes on GitHub Actions Free Tier — 0 Firestore reads for end-users!
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run offline self-test only (skip live Firestore & git push)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      season_id:
+        description: 'Active Arena season ID'
+        required: false
+        default: 'S01_2027_Q1'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arena-leaderboard-aggregator
+  cancel-in-progress: false
+
+jobs:
+  aggregate-boards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Gate 1 — Offline Section 16.1 Contract Self-Test
+        run: python tools/arena_leaderboard_aggregator.py --dry-run-self-test
+
+      - name: Check Firebase Service Account Configuration
+        id: check_secret
+        env:
+          SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$SA_JSON" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Restore Incremental Firestore Delta State Cache
+        if: ${{ inputs.dry_run != 'true' && steps.check_secret.outputs.configured == 'true' }}
+        uses: actions/cache@v4
+        with:
+          path: .arena_aggregator_state.json
+          key: arena-aggregator-state-${{ github.run_id }}
+          restore-keys: |
+            arena-aggregator-state-
+
+      - name: Install Firebase Admin SDK
+        if: ${{ inputs.dry_run != 'true' && steps.check_secret.outputs.configured == 'true' }}
+        run: pip install --no-cache-dir firebase-admin
+
+      - name: Run Incremental Spark-Budgeted Leaderboard Aggregation
+        if: ${{ inputs.dry_run != 'true' && steps.check_secret.outputs.configured == 'true' }}
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          SEASON_ID: ${{ inputs.season_id || 'S01_2027_Q1' }}
+        run: |
+          python tools/arena_leaderboard_aggregator.py \
+            --output-dir packs/competitions/v1/boards \
+            --state-file .arena_aggregator_state.json \
+            --season-id "${SEASON_ID}"
+
+      - name: Skip Notice When FIREBASE_SERVICE_ACCOUNT_JSON Secret Not Yet Configured
+        if: ${{ inputs.dry_run != 'true' && steps.check_secret.outputs.configured != 'true' }}
+        run: |
+          echo "FIREBASE_SERVICE_ACCOUNT_JSON secret is not configured yet. Offline self-test passed; live Firestore aggregation skipped cleanly."
+
+      - name: Commit & Push Updated CDN Snapshots to GitHub Pages
+        if: ${{ inputs.dry_run != 'true' && steps.check_secret.outputs.configured == 'true' }}
+        run: |
+          git config user.name "muslimoon-arena-bot"
+          git config user.email "bot@muslimoon.app"
+          git add packs/competitions/v1/boards
+          if git diff --cached --quiet; then
+            echo "No leaderboard snapshot changes detected; skipping commit."
+          else
+            git commit -m "chore(arena): refresh CDN leaderboard snapshots [skip ci]"
+            git push
+          fi

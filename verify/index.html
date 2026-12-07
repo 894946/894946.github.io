@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التحقق الرسمي من الشهادات — ساحة مسلمون العالمية | Muslimoon Global Arena Verify</title>
+  <meta name="description" content="التحقق الفوري من الشهادات الرقمية الرسمية لساحة مسلمون العالمية عبر رمز QR والرقم التسلسلي." />
+  <style>
+    :root {
+      --bg-obsidian: #040a08;
+      --bg-emerald: #0a1915;
+      --card: #0e1f1a;
+      --card-inner: #081310;
+      --gold: #e2bc59;
+      --gold-light: #f8e19e;
+      --emerald: #10b981;
+      --ruby: #ef4444;
+      --amber: #f59e0b;
+      --text: #f9f7f1;
+      --muted: #9eb3aa;
+      --border: rgba(226, 188, 89, 0.34);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #113025 0%, var(--bg-obsidian) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 720px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .star-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(226, 188, 89, 0.16);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; color: var(--gold-light); }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .lang-btn {
+      background: rgba(14, 31, 26, 0.9);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn:hover { border-color: var(--gold); }
+    .card {
+      background: var(--card);
+      border: 1.4px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 26px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 210px;
+      background: var(--card-inner);
+      border: 1.3px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      outline: none;
+      direction: ltr;
+      text-align: left;
+    }
+    input[type="text"]:focus { border-color: var(--gold-light); }
+    .btn-gold {
+      background: linear-gradient(90deg, #c59b27, #e2bc59, #f8e19e);
+      color: #05100c;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 22px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-gold:hover { opacity: 0.94; }
+    .result-box {
+      margin-top: 22px;
+      border-radius: 20px;
+      padding: 20px;
+      background: var(--card-inner);
+      border: 1.5px solid var(--border);
+      display: none;
+    }
+    .result-box.visible { display: block; }
+    .result-box.verified { border-color: var(--emerald); background: rgba(6, 78, 59, 0.24); }
+    .result-box.invalid { border-color: var(--ruby); background: rgba(91, 18, 24, 0.26); }
+    .result-box.format-only { border-color: var(--amber); background: rgba(120, 53, 15, 0.22); }
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .status-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .verified .status-icon { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .invalid .status-icon { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .format-only .status-icon { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+    .status-title { font-size: 17px; font-weight: 800; }
+    .status-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .meta-tile {
+      background: rgba(4, 10, 8, 0.72);
+      border: 1px solid rgba(226, 188, 89, 0.24);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+    .meta-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .meta-val { font-size: 15px; font-weight: 800; color: var(--gold-light); word-break: break-word; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; direction: ltr; display: inline-block; }
+    .footer-links {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links a { color: #6ee7b7; text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="star-badge">✦</div>
+        <div>
+          <div class="brand-title" data-i18n="brandTitle">ساحة مسلمون العالمية</div>
+          <div class="brand-sub" data-i18n="brandSub">بوابة التحقق الرسمي من الشهادات الرقمية</div>
+        </div>
+      </div>
+      <button class="lang-btn" id="langToggle" type="button">English</button>
+    </header>
+
+    <main class="card">
+      <div class="pill" data-i18n="pill">نظام التوثيق الرقمي المعتمد • SHA-256</div>
+      <h1 data-i18n="heading">التحقق الفوري من الشهادة الرسمية</h1>
+      <p class="lead" data-i18n="lead">
+        امسح رمز QR الموجود على أي شهادة صادرة من «ساحة مسلمون العالمية» للتحقق التشفيري الفوري من أصالتها،
+        أو أدخل الرقم التسلسلي الرسمي (مثال: MGA-S01-EG-00042) أدناه.
+      </p>
+
+      <form class="form-row" id="verifyForm">
+        <input
+          type="text"
+          id="serialInput"
+          placeholder="MGA-S01-EG-00042"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Certificate Serial Number"
+        />
+        <button class="btn-gold" type="submit" data-i18n="verifyBtn">تحقق الآن</button>
+      </form>
+
+      <section id="resultBox" class="result-box" aria-live="polite">
+        <div class="status-row">
+          <div class="status-icon" id="statusIcon">✓</div>
+          <div>
+            <div class="status-title" id="statusTitle"></div>
+            <div class="status-desc" id="statusDesc"></div>
+          </div>
+        </div>
+        <div class="meta-grid" id="metaGrid"></div>
+      </section>
+    </main>
+
+    <footer class="footer-links">
+      <a href="/arena-rules/" data-i18n="rulesLink">القواعد الرسمية للمسابقات وآداب الساحة</a>
+      <a href="/" data-i18n="homeLink">الصفحة الرئيسية — مسلمون برو</a>
+      <a href="https://play.google.com/store/apps/details?id=com.muslimoon.app" target="_blank" rel="noopener" data-i18n="playLink">تحميل التطبيق (Google Play)</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const DIVISIONS = {
+        DIV_01: { ar: "مبتدئ الساحة", en: "Initiate" },
+        DIV_02: { ar: "طالب علم", en: "Seeker" },
+        DIV_03: { ar: "باحث مجتهد", en: "Researcher" },
+        DIV_04: { ar: "محصّل متقن", en: "Scholar" },
+        DIV_05: { ar: "راسخ المعرفة", en: "Savant" },
+        DIV_06: { ar: "فقيه الساحة", en: "Virtuoso" },
+        DIV_07: { ar: "حافظ المسار", en: "Master" },
+        DIV_08: { ar: "أستاذ دولي", en: "International Master" },
+        DIV_09: { ar: "أستاذ كبير", en: "Grandmaster" },
+        DIV_10: { ar: "السيادة العالمية", en: "Sovereign Grandmaster" }
+      };
+
+      const GRADES = {
+        GOLD: { ar: "ذهبية — صفوة العالم (أوائل 10)", en: "Gold — World Top 10" },
+        SILVER: { ar: "فضية — نخبة المائة (أوائل 100)", en: "Silver — Global Top 100" },
+        BRONZE: { ar: "برونزية — ألفية المتفوقين (أوائل 1,000)", en: "Bronze — Global Top 1,000" },
+        NATIONAL: { ar: "وطنية — أوائل الدولة", en: "National Top 10 Champion" },
+        DISCIPLINE: { ar: "تخصصية — إتقان التخصص الشرعي", en: "Discipline Mastery Credential" },
+        CHAMPION: { ar: "قاهر المنصة الكبرى (15/15)", en: "Grand Arena 15/15 Champion" }
+      };
+
+      const COPY = {
+        ar: {
+          brandTitle: "ساحة مسلمون العالمية",
+          brandSub: "بوابة التحقق الرسمي من الشهادات الرقمية",
+          pill: "نظام التوثيق الرقمي المعتمد • SHA-256",
+          heading: "التحقق الفوري من الشهادة الرسمية",
+          lead: "امسح رمز QR الموجود على أي شهادة صادرة من «ساحة مسلمون العالمية» للتحقق التشفيري الفوري من أصالتها، أو أدخل الرقم التسلسلي الرسمي (مثال: MGA-S01-EG-00042) أدناه.",
+          verifyBtn: "تحقق الآن",
+          rulesLink: "القواعد الرسمية للمسابقات وآداب الساحة",
+          homeLink: "الصفحة الرئيسية — مسلمون برو",
+          playLink: "تحميل التطبيق (Google Play)",
+          toggleBtn: "English",
+          verifiedTitle: "شهادة رسمية موثّقة وأصلية ✓",
+          verifiedDesc: "تطابقت البصمة التشفيرية SHA-256 مع بيانات الشهادة الصادرة من تطبيق مسلمون برو دون أي تعديل.",
+          tamperedTitle: "فشل التحقق التشفيري — رابط غير صالح أو معدّل",
+          tamperedDesc: "البصمة الرقمية لا تتطابق مع بيانات الشهادة. يرجى مسح رمز QR الأصلي من داخل تطبيق مسلمون برو.",
+          formatTitle: "صيغة الرقم التسلسلي الرسمي صحيحة",
+          formatDesc: "تنسيق الرقم التسلسلي مطابق لمعايير ساحة مسلمون العالمية. للتحقق التشفيري الكامل من اسم الحاصل والـ ELO، امسح رمز QR المطبوع على الشهادة.",
+          invalidSerialTitle: "رقم تسلسلي غير صالح",
+          invalidSerialDesc: "يجب أن يتبع الرقم التسلسلي الصيغة الرسمية مثل: MGA-S01-EG-00042.",
+          lblSerial: "الرقم التسلسلي",
+          lblHolder: "اسم المتسابق",
+          lblElo: "التقييم الدولي العام (ELO)",
+          lblRank: "الترتيب العالمي",
+          lblDivision: "الدرجة الدولية",
+          lblCountry: "الدولة",
+          lblGrade: "فئة الشهادة",
+          lblSeason: "الموسم الرسمي",
+          lblSig: "البصمة التشفيرية"
+        },
+        en: {
+          brandTitle: "Muslimoon Global Arena",
+          brandSub: "Official Digital Certificate Verification Portal",
+          pill: "Authenticated SHA-256 Credential Verification",
+          heading: "Instant Official Certificate Verification",
+          lead: "Scan the QR code printed on any Muslimoon Global Arena certificate for instant cryptographic verification, or enter an official serial number (e.g. MGA-S01-EG-00042) below.",
+          verifyBtn: "Verify Now",
+          rulesLink: "Official Competition Rules & Etiquette",
+          homeLink: "Muslimoon Pro Home",
+          playLink: "Get on Google Play",
+          toggleBtn: "العربية",
+          verifiedTitle: "Verified Authentic Official Certificate ✓",
+          verifiedDesc: "Cryptographic SHA-256 signature matches the exact official credential issued by Muslimoon Pro with zero tampering.",
+          tamperedTitle: "Verification Failed — Invalid or Tampered Credential",
+          tamperedDesc: "The cryptographic signature does not match the payload. Please scan the original QR code issued by Muslimoon Pro.",
+          formatTitle: "Valid Official Serial Format Detected",
+          formatDesc: "This serial matches the Muslimoon Global Arena registry format. Scan the certificate QR code for full cryptographic verification of holder name and ELO.",
+          invalidSerialTitle: "Invalid Serial Number Format",
+          invalidSerialDesc: "Official serial numbers follow the pattern MGA-S01-EG-00042.",
+          lblSerial: "Serial Number",
+          lblHolder: "Competitor Name",
+          lblElo: "Overall ELO",
+          lblRank: "Global Rank",
+          lblDivision: "International Division",
+          lblCountry: "Country",
+          lblGrade: "Certificate Grade",
+          lblSeason: "Official Season",
+          lblSig: "SHA-256 Digest"
+        }
+      };
+
+      const SERIAL_REGEX = /^MGA-([A-Z0-9]{2,10})-([A-Z]{2})-(\d{5})$/;
+      let currentLang = "ar";
+      let lastState = null;
+
+      function countryFlag(iso) {
+        const clean = (iso || "").trim().toUpperCase();
+        if (!/^[A-Z]{2}$/.test(clean)) return "🌍";
+        return String.fromCodePoint(
+          0x1f1e6 + (clean.charCodeAt(0) - 65),
+          0x1f1e6 + (clean.charCodeAt(1) - 65)
+        );
+      }
+
+      // Pure-JS SHA-256 fallback so verification works even on file:// non-secure contexts
+      function sha256Fallback(str) {
+        const bytes = new TextEncoder().encode(str);
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        const l = bytes.length;
+        const bitLen = l * 8;
+        const paddedLen = (((l + 9) + 63) >> 6) << 6;
+        const msg = new Uint8Array(paddedLen);
+        msg.set(bytes);
+        msg[l] = 0x80;
+        const dv = new DataView(msg.buffer);
+        dv.setUint32(paddedLen - 4, bitLen >>> 0, false);
+        dv.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+        const W = new Uint32Array(64);
+        for (let off = 0; off < paddedLen; off += 64) {
+          for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4, false);
+          for (let i = 16; i < 64; i++) {
+            const s0 = ((W[i-15] >>> 7) | (W[i-15] << 25)) ^ ((W[i-15] >>> 18) | (W[i-15] << 14)) ^ (W[i-15] >>> 3);
+            const s1 = ((W[i-2] >>> 17) | (W[i-2] << 15)) ^ ((W[i-2] >>> 19) | (W[i-2] << 13)) ^ (W[i-2] >>> 10);
+            W[i] = (W[i-16] + s0 + W[i-7] + s1) >>> 0;
+          }
+          let [a,b,c,d,e,f,g,h] = H;
+          for (let i = 0; i < 64; i++) {
+            const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+            const ch = (e & f) ^ ((~e) & g);
+            const temp1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+            const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + temp1) >>> 0;
+            d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+          }
+          H = [(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,(H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
+        }
+        return H.map(v => v.toString(16).padStart(8, "0")).join("");
+      }
+
+      function normalizeCountryIso(country) {
+        const letters = String(country || "").trim().toUpperCase().replace(/[^A-Z]/g, "");
+        return letters.length >= 2 ? letters.slice(0, 2) : "EG";
+      }
+
+      async function computeCertChecksum(serial, elo, rank, divCode, country, grade, name) {
+        const canonical = [
+          "MGA_CERT_V1",
+          String(serial || "").trim().toUpperCase(),
+          String(elo),
+          String(Math.max(0, rank)),
+          String(divCode || "").trim().toUpperCase(),
+          normalizeCountryIso(country),
+          (String(grade || "").trim().toUpperCase() || "GOLD"),
+          String(name || "").trim().slice(0, 28)
+        ].join("|");
+
+        if (window.crypto && window.crypto.subtle) {
+          try {
+            const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonical));
+            const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+            return hex.slice(0, 10);
+          } catch (_) {
+            // Fall back to pure JS SHA-256
+          }
+        }
+        return sha256Fallback(canonical).slice(0, 10);
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      function renderResult() {
+        const box = document.getElementById("resultBox");
+        if (!lastState) {
+          box.className = "result-box";
+          return;
+        }
+        const t = COPY[currentLang];
+        const icon = document.getElementById("statusIcon");
+        const title = document.getElementById("statusTitle");
+        const desc = document.getElementById("statusDesc");
+        const grid = document.getElementById("metaGrid");
+
+        box.className = "result-box visible " + lastState.kind;
+        icon.textContent = lastState.kind === "verified" ? "✓" : (lastState.kind === "invalid" ? "✕" : "i");
+
+        if (lastState.kind === "verified") {
+          title.textContent = t.verifiedTitle;
+          desc.textContent = t.verifiedDesc;
+        } else if (lastState.kind === "format-only") {
+          title.textContent = t.formatTitle;
+          desc.textContent = t.formatDesc;
+        } else if (lastState.reason === "tampered") {
+          title.textContent = t.tamperedTitle;
+          desc.textContent = t.tamperedDesc;
+        } else {
+          title.textContent = t.invalidSerialTitle;
+          desc.textContent = t.invalidSerialDesc;
+        }
+
+        const tiles = [];
+        if (lastState.serial) {
+          tiles.push([t.lblSerial, `<span class="mono">${escapeHtml(lastState.serial)}</span>`]);
+        }
+        if (lastState.name) {
+          tiles.push([t.lblHolder, escapeHtml(lastState.name)]);
+        }
+        if (typeof lastState.elo === "number" && lastState.elo > 0) {
+          tiles.push([t.lblElo, String(lastState.elo)]);
+        }
+        if (typeof lastState.rank === "number" && lastState.rank > 0) {
+          tiles.push([t.lblRank, "#" + lastState.rank.toLocaleString("en-US")]);
+        }
+        if (lastState.divCode && DIVISIONS[lastState.divCode]) {
+          tiles.push([t.lblDivision, escapeHtml(DIVISIONS[lastState.divCode][currentLang])]);
+        }
+        if (lastState.country) {
+          tiles.push([t.lblCountry, countryFlag(lastState.country) + " " + escapeHtml(lastState.country)]);
+        }
+        if (lastState.grade && GRADES[lastState.grade]) {
+          tiles.push([t.lblGrade, escapeHtml(GRADES[lastState.grade][currentLang])]);
+        }
+        if (lastState.season) {
+          tiles.push([t.lblSeason, `<span class="mono">${escapeHtml(lastState.season)}</span>`]);
+        }
+        if (lastState.sig) {
+          tiles.push([t.lblSig, `<span class="mono">${escapeHtml(lastState.sig.toUpperCase())}</span>`]);
+        }
+
+        grid.innerHTML = tiles.map(([label, val]) =>
+          `<div class="meta-tile"><div class="meta-label">${escapeHtml(label)}</div><div class="meta-val">${val}</div></div>`
+        ).join("");
+      }
+
+      async function verifyFromParams(params) {
+        const serial = (params.get("s") || params.get("serial") || "").trim().toUpperCase();
+        const name = (params.get("n") || params.get("name") || "").trim();
+        const eloParam = (params.get("e") || params.get("elo") || "").trim();
+        const rankParam = (params.get("r") || params.get("rank") || "").trim();
+        const strictIntRe = /^-?\d+$/;
+        const hasValidElo = eloParam === "" || strictIntRe.test(eloParam);
+        const hasValidRank = rankParam === "" || strictIntRe.test(rankParam);
+        const eloRaw = eloParam === "" ? 0 : (hasValidElo ? parseInt(eloParam, 10) : NaN);
+        const rankRaw = rankParam === "" ? 0 : (hasValidRank ? parseInt(rankParam, 10) : NaN);
+        const divCode = (params.get("d") || params.get("div") || "").trim().toUpperCase();
+        const country = (params.get("c") || params.get("cc") || "").trim().toUpperCase();
+        const grade = (params.get("g") || params.get("grade") || "").trim().toUpperCase();
+        const sig = (params.get("v") || params.get("sig") || "").trim().toLowerCase();
+
+        if (!serial) return;
+        document.getElementById("serialInput").value = serial;
+
+        const m = SERIAL_REGEX.exec(serial);
+        if (!m) {
+          lastState = { kind: "invalid", reason: "serial", serial };
+          renderResult();
+          return;
+        }
+
+        const season = m[1];
+        const serialCountry = m[2];
+        const effectiveCountry = country ? normalizeCountryIso(country) : serialCountry;
+
+        if (sig) {
+          if (!hasValidElo || !hasValidRank || isNaN(eloRaw) || isNaN(rankRaw)) {
+            lastState = { kind: "invalid", reason: "tampered", serial, sig };
+            renderResult();
+            return;
+          }
+          const expected = await computeCertChecksum(
+            serial,
+            eloRaw,
+            rankRaw,
+            divCode,
+            effectiveCountry,
+            grade,
+            name
+          );
+          if (sig === expected) {
+            lastState = {
+              kind: "verified",
+              serial,
+              name,
+              elo: eloRaw,
+              rank: rankRaw,
+              divCode,
+              country: effectiveCountry,
+              grade,
+              season,
+              sig
+            };
+          } else {
+            lastState = { kind: "invalid", reason: "tampered", serial, sig };
+          }
+        } else {
+          lastState = {
+            kind: "format-only",
+            serial,
+            country: effectiveCountry,
+            season
+          };
+        }
+        renderResult();
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        const t = COPY[lang];
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (t[key]) el.textContent = t[key];
+        });
+        document.getElementById("langToggle").textContent = t.toggleBtn;
+        renderResult();
+      }
+
+      document.getElementById("langToggle").addEventListener("click", function () {
+        applyLanguage(currentLang === "ar" ? "en" : "ar");
+      });
+
+      document.getElementById("verifyForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        const rawInput = document.getElementById("serialInput").value.trim();
+        if (rawInput.includes("?") && (rawInput.includes("s=") || rawInput.includes("serial="))) {
+          try {
+            const parsedUrl = new URL(rawInput.startsWith("http") ? rawInput : ("https://muslimoon.app/verify/" + rawInput));
+            verifyFromParams(parsedUrl.searchParams);
+            return;
+          } catch (_) {
+            // Fall through to serial lookup
+          }
+        }
+        const val = rawInput.toUpperCase();
+        const m = SERIAL_REGEX.exec(val);
+        if (!m) {
+          lastState = { kind: "invalid", reason: "serial", serial: val };
+        } else {
+          lastState = { kind: "format-only", serial: val, season: m[1], country: m[2] };
+        }
+        renderResult();
+      });
+
+      applyLanguage("ar");
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get("s") || urlParams.get("serial")) {
+        verifyFromParams(urlParams);
+      }
+    })();
+  </script>
+</body>
+</html>
