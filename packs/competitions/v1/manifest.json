@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "packVersion": 1,
+  "packVersion": 2,
   "generatedAtIso": "2027-01-01T00:00:00Z",
   "bundledLanguages": [
     "ar",
@@ -8,9 +8,9 @@
   ],
   "crowdStats": {
     "file": "crowd_stats.jgz",
-    "sizeBytes": 1144,
-    "sha256": "06be639f58ef22888fbf0919f627466fca84a5b842c1c42696ec1adf32ce3309",
-    "entryCount": 140
+    "sizeBytes": 15326,
+    "sha256": "eac53782ec643c94a8bc8e463225dda506498c8f7563d0369fb7b6d7a44c2042",
+    "entryCount": 2570
   },
   "packs": {
     "ar": {
@@ -20,10 +20,10 @@
       "englishName": "Arabic",
       "rtl": true,
       "bundled": true,
-      "packVersion": 1,
-      "questionCount": 140,
-      "sizeBytes": 45330,
-      "sha256": "35e3c67fe53bfe4598635fefcf0c46f57005190b4ef923c589bcef9abaa62318"
+      "packVersion": 2,
+      "questionCount": 2570,
+      "sizeBytes": 397698,
+      "sha256": "f10888eb06dae853e3265b49df592535bd15e998001c6a1338ffc9b143d7c2ac"
     },
     "en": {
       "lang": "en",
@@ -32,10 +32,10 @@
       "englishName": "English",
       "rtl": false,
       "bundled": true,
-      "packVersion": 1,
-      "questionCount": 140,
-      "sizeBytes": 40615,
-      "sha256": "1cf67dcea41aa0bfd49e58ace0b291ada1a9a21f1eb0dcdf97c0699eb7552f32"
+      "packVersion": 2,
+      "questionCount": 2570,
+      "sizeBytes": 373090,
+      "sha256": "803f6df34984789be07116ca8244c339a42695e0ece3aa1c21938685ec7be1cf"
     },
     "fr": {
       "lang": "fr",
@@ -44,10 +44,10 @@
       "englishName": "French",
       "rtl": false,
       "bundled": false,
-      "packVersion": 1,
-      "questionCount": 140,
-      "sizeBytes": 44725,
-      "sha256": "f3cd3689d5043065701d2e5dad6eefc40f2b33d83446c0cd9c799a51191fd3e3"
+      "packVersion": 2,
+      "questionCount": 2570,
+      "sizeBytes": 375052,
+      "sha256": "744a1ac2c53ac5eb616428fbeae27a6834ae2e3b51cde183e10d0f9923cb520d"
     },
     "id": {
       "lang": "id",
@@ -56,10 +56,10 @@
       "englishName": "Indonesian",
       "rtl": false,
       "bundled": false,
-      "packVersion": 1,
-      "questionCount": 140,
-      "sizeBytes": 41577,
-      "sha256": "6262add98cac8f6b9f75fc235e146b4eb63408655bab27fa70fb4a7a7b431fcb"
+      "packVersion": 2,
+      "questionCount": 2570,
+      "sizeBytes": 365341,
+      "sha256": "2d2caff8ce6d533e28075e1271c511eb23610073de5ef1c378f314c58a9e4909"
     },
     "tr": {
       "lang": "tr",
@@ -68,10 +68,10 @@
       "englishName": "Turkish",
       "rtl": false,
       "bundled": false,
-      "packVersion": 1,
-      "questionCount": 140,
-      "sizeBytes": 44726,
-      "sha256": "3c2b43ac5b19020a88df3489f4eb506d8efbc1b9e854bddd69470473b0ada348"
+      "packVersion": 2,
+      "questionCount": 2570,
+      "sizeBytes": 372181,
+      "sha256": "ccb9ba82269fa440a832f5c15f3d8b77fd7601fd3f1c553943c1abed31b26991"
     },
     "ur": {
       "lang": "ur",
@@ -80,10 +80,10 @@
       "englishName": "Urdu",
       "rtl": true,
       "bundled": false,
-      "packVersion": 1,
-      "questionCount": 140,
-      "sizeBytes": 45792,
-      "sha256": "3f45519f04237d4ed38c36d820e2a13a4008828efa3258d63886f481fac7166e"
+      "packVersion": 2,
+      "questionCount": 2570,
+      "sizeBytes": 385805,
+      "sha256": "98e1b81935cae833765f03c61f0099c7545b958188b9697fc88b2593c3b74b72"
     },
     "ru": {
       "lang": "ru",
@@ -92,10 +92,10 @@
       "englishName": "Russian",
       "rtl": false,
       "bundled": false,
-      "packVersion": 1,
-      "questionCount": 140,
-      "sizeBytes": 53256,
-      "sha256": "7ad4f589f86f056aa385a6ecc1f4c4af5972f26b28d545c762f7209c2bd5d09f"
+      "packVersion": 2,
+      "questionCount": 2570,
+      "sizeBytes": 405003,
+      "sha256": "abdeb3f21b1d8fc266416d3da364ae3dc2d689603d3e42a9666f64e3c29e450b"
     },
     "es": {
       "lang": "es",
@@ -104,10 +104,10 @@
       "englishName": "Spanish",
       "rtl": false,
       "bundled": false,
-      "packVersion": 1,
-      "questionCount": 140,
-      "sizeBytes": 44722,
-      "sha256": "8b274a5ad840f09dd6f6a673718310fe39cee2819d792630e17258d346add14c"
+      "packVersion": 2,
+      "questionCount": 2570,
+      "sizeBytes": 370148,
+      "sha256": "ef741749f7108e0df0abb48547665272d1a7b8c5c2f1d0613e78d1b94c897187"
     },
     "de": {
       "lang": "de",
@@ -116,10 +116,10 @@
       "englishName": "German",
       "rtl": false,
       "bundled": false,
-      "packVersion": 1,
-      "questionCount": 140,
-      "sizeBytes": 44528,
-      "sha256": "dc97797dfbe312b98bb0663b54084758e9b03f1602e4fac8f5658156ffa3efb8"
+      "packVersion": 2,
+      "questionCount": 2570,
+      "sizeBytes": 369896,
+      "sha256": "8eb215a54491e111515bda93067a659d351172a73685c260a13ec2d931e8248c"
     },
     "fa": {
       "lang": "fa",
@@ -128,10 +128,10 @@
       "englishName": "Persian",
       "rtl": true,
       "bundled": false,
-      "packVersion": 1,
-      "questionCount": 140,
-      "sizeBytes": 44674,
-      "sha256": "b6f82d150c1ce662b310b3e33fb3113988fc244d16d306f7a2c3926fdce85d00"
+      "packVersion": 2,
+      "questionCount": 2570,
+      "sizeBytes": 379759,
+      "sha256": "23e0b293b0f6fe8ad148da72e2977c97ba1b6cc0a44155e3876a190cfc0ddf03"
     },
     "bn": {
       "lang": "bn",
@@ -140,10 +140,10 @@
       "englishName": "Bengali",
       "rtl": false,
       "bundled": false,
-      "packVersion": 1,
-      "questionCount": 140,
-      "sizeBytes": 49576,
-      "sha256": "268ad18cb22c9f8d4663b4d87fb32f96ad9ceda3b6e897d8f4e3ba5245cde253"
+      "packVersion": 2,
+      "questionCount": 2570,
+      "sizeBytes": 410219,
+      "sha256": "e79542e566a16b2208991d0bea301d3460c0f7dc47cd8bdb4151f050aacbac32"
     },
     "hi": {
       "lang": "hi",
@@ -152,10 +152,10 @@
       "englishName": "Hindi",
       "rtl": false,
       "bundled": false,
-      "packVersion": 1,
-      "questionCount": 140,
-      "sizeBytes": 49177,
-      "sha256": "ae861665e5594604323731a751dd89740d23d175594be03a175f73056f78f5c6"
+      "packVersion": 2,
+      "questionCount": 2570,
+      "sizeBytes": 407979,
+      "sha256": "7fd7bf867d452e9c0144714cb5138283067fd9082abaad0ff5cb9540ef1a74d1"
     },
     "ms": {
       "lang": "ms",
@@ -164,10 +164,10 @@
       "englishName": "Malay",
       "rtl": false,
       "bundled": false,
-      "packVersion": 1,
-      "questionCount": 140,
-      "sizeBytes": 43099,
-      "sha256": "25ae296a7f9232fe9cd1a404a4f1c64fbb18e27621da2fcedba3e740b18f1f34"
+      "packVersion": 2,
+      "questionCount": 2570,
+      "sizeBytes": 362133,
+      "sha256": "ca03280b2ad32bed22e30affea9ac5a800d5252737a2425cebf80d1618aef5d5"
     }
   }
 }
