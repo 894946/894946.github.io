@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحدّي الساحة العالمية — مُسلِمون برو | Muslimoon Pro Arena Challenge</title>
+  <meta name="description" content="اقبل تحدّي ساحة مُسلِمون برو العالمية على نفس حزمة الأسئلة الموثّقة! Accept a verified Muslimoon Pro Arena Challenge." />
+  <style>
+    :root {
+      --bg-top: #04130e;
+      --bg-bottom: #0b241c;
+      --card: rgba(10, 31, 25, 0.92);
+      --gold: #d4af37;
+      --gold-light: #f6e3a6;
+      --emerald: #10b981;
+      --text: #f8f5ec;
+      --muted: #b7c4bd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #0f3327 0%, var(--bg-top) 60%, #020806 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1.5px solid rgba(212, 175, 55, 0.6);
+      border-radius: 26px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 {
+      color: var(--gold-light);
+      font-size: 23px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    p.sub {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .meta-box {
+      background: rgba(3, 13, 10, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .meta-item span { display: block; font-size: 11px; color: var(--muted); }
+    .meta-item strong { display: block; font-size: 17px; color: var(--gold-light); margin-top: 2px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #e7c55a, #c79a26);
+      color: #06140f;
+    }
+    .btn-secondary {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.6);
+      color: var(--text);
+    }
+    .foot {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--muted);
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">✦ ساحة مُسلِمون برو العالمية • Muslimoon Pro Arena</div>
+    <h1 id="headline">دعوة تحدّي علمي مباشر!</h1>
+    <p class="sub" id="subtext">
+      تحداك صديقك في ساحة مُسلِمون برو على نفس حزمة الأسئلة الشرعية الموثّقة — افتح التطبيق الآن لبدء المواجهة مباشرة.
+    </p>
+    <div class="meta-box">
+      <div class="meta-item">
+        <span>المتحدّي • Challenger</span>
+        <strong id="challengerName">متسابق مسلمون برو</strong>
+      </div>
+      <div class="meta-item">
+        <span>النتيجة المطلوب كسرها • Score</span>
+        <strong id="challengerScore">—</strong>
+      </div>
+    </div>
+    <a id="openAppBtn" class="btn btn-primary" href="muslimoon://challenge">
+      افتح التحدّي في مُسلِمون برو ▶
+    </a>
+    <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.muslimoon.app">
+      تحميل تطبيق مُسلِمون برو (Google Play)
+    </a>
+    <div class="foot">
+      100% Free Skill-Based Islamic Knowledge Competition • Muslimoon Pro
+    </div>
+  </main>
+  <script>
+    (function () {
+      const qs = window.location.search || "";
+      const params = new URLSearchParams(qs);
+      const name = params.get("name") || params.get("challenger") || "متسابق مسلمون برو";
+      const score = params.get("score");
+      const total = params.get("total") || "10";
+      const code = params.get("code");
+      document.getElementById("challengerName").textContent = name;
+      if (score !== null && score !== "") {
+        document.getElementById("challengerScore").textContent = score + " / " + total;
+      } else if (code) {
+        document.getElementById("challengerScore").textContent = "كود: " + code;
+      }
+      const deepLink = "muslimoon://challenge" + qs;
+      const intentLink =
+        "intent://challenge" + qs +
+        "#Intent;scheme=muslimoon;package=com.muslimoon.app;S.browser_fallback_url=" +
+        encodeURIComponent("https://play.google.com/store/apps/details?id=com.muslimoon.app") +
+        ";end";
+      const btn = document.getElementById("openAppBtn");
+      const isAndroid = /Android/i.test(navigator.userAgent || "");
+      btn.setAttribute("href", isAndroid ? intentLink : deepLink);
+    })();
+  </script>
+</body>
+</html>
