@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.muslimoon.app",
+      "sha256_cert_fingerprints": [
+        "53:17:52:97:39:D5:95:20:B2:91:4E:F6:0D:C2:B4:FC:51:40:87:40:4F:C8:B2:7F:8D:A5:A7:30:D7:BF:5C:BD",
+        "DB:45:93:D9:4E:7A:16:34:FE:52:4F:4A:13:E3:A0:9B:F0:35:B5:84:71:B3:9D:AD:80:04:9F:44:BB:CF:17:77",
+        "41:A2:1D:89:FF:10:3F:69:23:62:1A:55:84:45:67:94:EE:52:B7:80:4E:21:FE:27:5B:28:3C:A7:D3:E0:26:43"
+      ]
+    }
+  }
+]
